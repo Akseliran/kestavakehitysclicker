@@ -124,6 +124,12 @@ loadBtn.addEventListener("drop", (e) => {
       messageEl.textContent = text;
       refreshStatus();
     });
+        document.getElementById("clickupgradeBtn").addEventListener("click", async () => {
+      const res = await fetch("/clickUpgrade");
+      const text = await res.json();
+      messageEl.textContent = text;
+      refreshStatus();
+    });
 
       document.getElementById("reset").addEventListener("click", async () => {
     if (!confirm("Reset the game? This deletes all progress.")) return;

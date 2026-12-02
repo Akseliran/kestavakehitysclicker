@@ -147,7 +147,17 @@ def buy_clickUpgrade6():
         return jsonify(f"You bought an upgrade! Now you have {game['cursorOwned6']} of them!")
     else:
         return jsonify("You don't have enough energy to buy that!")
-
+@app.route("/clickUpgrade")
+def buy_click_upgrade():
+    tick()
+    price = 10000
+    if game["energy"] >= price:
+        game["energy"] -= price
+        game["cursorUpgrades"] *= 1.15
+        return jsonify(f'You bought a click upgrade, your click are now 15% more powerful!')
+    else:
+        return jsonify(f'You dont have enough energy to buy that!')
+    
 
 @app.route('/eps')
 def energy_per_second(): 
