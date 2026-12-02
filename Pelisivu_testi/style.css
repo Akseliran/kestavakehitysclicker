@@ -1,8 +1,7 @@
-html {
+html,
+button {
     font-family: 'Press Start 2P', monospace;
     font-weight: 400;
-    font-style: normal;
-    min-height: 100%;
 }
 
 body {
@@ -10,14 +9,8 @@ body {
     min-height: 100vh;
     margin: 0;
     overflow-x: hidden;
-
-    background: linear-gradient(
-        to bottom,
-        rgba(0, 0, 0, 0.15),
-        rgba(0, 0, 0, 0.45)
-    );
-
     color: #F1E6C8;
+    background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.45));
 }
 
 /* Background image */
@@ -26,174 +19,42 @@ body::before {
     position: fixed;
     inset: 0;
     z-index: -1;
-
-    background-image: url("img/background_landscape.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    animation: backgroundZoom 2s ease-out forwards;
-    transform-origin: center;
+    background: url("img/background_landscape.png") center / cover no-repeat;
 }
 
-@keyframes backgroundZoom {
-    from {
-        transform: scale(1.2);
-    }
-    to {
-        transform: scale(1);
-    }
-}
-
-/* Shop box */
-.paivitykset {
-    position: fixed;
-    top: 0;
-    right: 0;
-
-    width: 320px;
-    height: 100vh;
-    box-sizing: border-box;
-
-    padding: 20px;
-
-    background-color: rgba(0, 0, 0, 0.75);
-    color: white;
-
-    border-left: 2px solid rgba(255, 255, 255, 0.2);
-
-    transform: translateX(100%);
-    transition: transform 0.4s ease;
-
-    z-index: 10;
-}
-
-/* Open shop */
-.paivitykset.open {
-    transform: translateX(0);
-}
-
-/* Shop heading */
-.paivitykset h2 {
-    text-align: center;
-    margin-top: 20px;
-    margin-bottom: 25px;
-}
-
-/* Upgrade list */
-.grid-container {
-    display: grid;
-    gap: 12px;
-}
-
-/* Individual upgrade */
-.paivitys {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 8px;
-
-    padding: 15px;
-
-    font-size: 15px;
-    background-color: rgba(97, 50, 0, 0.994);
-    color: #fff0e1;
-
-    border: 2px groove #fff0e1;
-    border-radius: 5px;
-}
-
-/* Buy button */
-.buy-btn {
-    padding: 8px 15px;
-    background-color: gold;
-    border: 1px solid black;
-    border-radius: 4px;
-    cursor: pointer;
-
-    font-family: 'Press Start 2P', monospace;
-    font-weight: 400;
-    font-style: normal;
-    min-height: 100%;
-}
-
-.buy-btn:hover {
-    background-color: goldenrod;
-}
-
-/* Purchase counter */
-.buy-count {
-    font-size: 12px;
-    color: #fff0e1;
-}
-
-/* Shop toggle */
-#shop-toggle {
-    position: fixed;
-    top: 40px;
-    right: 0;
-
-    width: 125px;
-    height: 50px;
-    box-sizing: border-box;
-
-    padding: 10px;
-    
-    background-color: rgba(97, 50, 0, 0.994);
-    border: 2px solid #fff0e1;
-    border-right: none;
-    border-radius: 6px 0 0 6px;
-
-    cursor: pointer;
-    font-size: 17px;
-    color:#F1E6C8;
-    white-space: nowrap;
-
-    z-index: 11;
-
-    transition: right 0.4s ease;
-
-    font-family: 'Press Start 2P', monospace;
-    font-weight: 400;
-    font-style: normal;
-}
-
-#shop-toggle:hover {
-    background-color: rgba(63, 33, 0, 0.994);
-}
-
-/* Move toggle when shop opens */
-#shop-toggle.open {
-    right: 320px;
-}
-
-/* Main button */
-.Nappi {
+/* Energy counter */
+.energy-display {
     position: absolute;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    top: 50%;
-    left: 40%;
-
-    width: 100px;
-    height: 75px;
-
-    
-    font-size: 15px;
-    background-color: gold;
-    cursor: pointer;
-    border: 1px solid black;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 15px 25px;
+    background-color: rgba(38, 56, 47, 0.9);
+    border: 2px solid #D6A84B;
+    border-radius: 10px;
+    font-size: 24px;
 }
 
-.Nappi:hover {
-    background-color: goldenrod;
+/* Message */
+#message {
+    position: absolute;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    padding: 10px 20px;
+    background-color: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(241, 230, 200, 0.5);
+    border-radius: 5px;
+    font-size: 16px;
 }
 
+/* Crank button */
 .crank-btn {
-    top: calc(50% - 128px);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     width: 256px;
     height: 256px;
     padding: 0;
@@ -202,72 +63,112 @@ body::before {
     cursor: pointer;
 }
 
-.crank-btn:hover {
-    background: none;
-}
-
 #crank {
     width: 100%;
     height: 100%;
     image-rendering: pixelated;
 }
 
-.energy-display {
-    position: absolute;
-    top: 30px;
-    left: 50%;
-    transform: translateX(-50%);
-
-    padding: 15px 25px;
-
-    background-color: rgba(38, 56, 47, 0.9);
-    border: 2px solid #D6A84B;
-    border-radius: 10px;
-
-    color: #F1E6C8;
-    font-size: 24px;
-    font-weight: bold;
-}
-
-#message {
-    position: absolute;
-    top: 100px;
-    left: 50%;
-    transform: translateX(-50%);
-
-    color: #F1E6C8;
-    background-color: rgba(0, 0, 0, 0.622);
-
-    padding: 10px 20px; /* Makes the background bigger */
-    border: 1px solid rgba(241, 230, 200, 0.5);
-    border-radius: 5px; /* Rounded corners */
-
-    font-size: 16px;
-}
-
-.charge-bar {
-    position: absolute;
-    top: calc(50% + 140px);
-    left: 40%;
-    width: 256px;
-    height: 12px;
-
-    background-color: rgba(0, 0, 0, 0.6);
-    border: 1px solid #D6A84B;
-
-}
-
-.charge-fill {
-    width: 0%;
-    height: 100%;
-    background-color: gold;
-}
-
+/* Energy per second, centered under the crank */
 .eps-display {
     position: absolute;
-    top: calc(50% + 160px);
-    left: 40%;
+    top: calc(50% + 150px);
+    left: 50%;
+    transform: translateX(-50%);
     margin: 0;
+    padding: 8px 14px;
+    background-color: rgba(241, 230, 200, 0.85);
+    border-radius: 5px;
     font-size: 14px;
+    color: #3f2000;
+    white-space: nowrap;
+}
+
+/* Shop panel */
+.paivitykset {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 320px;
+    height: 100vh;
+    box-sizing: border-box;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.75);
+    color: white;
+    border-left: 2px solid rgba(255, 255, 255, 0.2);
+    transform: translateX(100%);
+    transition: transform 0.4s ease;
+    z-index: 10;
+}
+
+.paivitykset.open {
+    transform: translateX(0);
+}
+
+.paivitykset h2 {
+    text-align: center;
+    margin: 20px 0 25px;
+}
+
+.grid-container {
+    display: grid;
+    gap: 12px;
+}
+
+.paivitys {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 15px;
+    font-size: 15px;
+    background-color: rgba(97, 50, 0, 0.994);
+    color: #fff0e1;
+    border: 2px groove #fff0e1;
+    border-radius: 5px;
+}
+
+.buy-btn {
+    padding: 8px 15px;
+    background-color: gold;
+    border: 1px solid black;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.buy-btn:hover {
+    background-color: goldenrod;
+}
+
+.buy-count {
+    font-size: 12px;
+}
+
+/* Shop toggle */
+#shop-toggle {
+    position: fixed;
+    top: 40px;
+    right: 0;
+    width: 125px;
+    height: 50px;
+    box-sizing: border-box;
+    padding: 10px;
+    background-color: rgba(97, 50, 0, 0.994);
+    border: 2px solid #fff0e1;
+    border-right: none;
+    border-radius: 6px 0 0 6px;
+    cursor: pointer;
+    font-size: 17px;
     color: #F1E6C8;
+    white-space: nowrap;
+    z-index: 11;
+    transition: right 0.4s ease;
+}
+
+#shop-toggle:hover {
+    background-color: rgba(63, 33, 0, 0.994);
+}
+
+#shop-toggle.open {
+    right: 320px;
 }
