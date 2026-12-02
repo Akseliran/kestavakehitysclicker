@@ -64,6 +64,10 @@ def script():
 def images(filename):
     return send_from_directory("img", filename)
 
+@app.route("/sounds/<path:filename>")
+def sounds(filename):
+    return send_from_directory("sounds", filename)
+
 
 @app.route("/status")
 def status():

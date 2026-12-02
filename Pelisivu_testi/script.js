@@ -63,12 +63,28 @@ const upgrades = [
     { id: "upgradeBtn6", endpoint: "/upgrade6" }
 ];
 
+// ================= BUY SOUND =================
+const buySound = new Audio("sounds/buy.mp3");
+
+function playBuySound() {
+    // äänenvoimakkuus tulee main menun asetuksista (0-100), oletus 50
+    let volume = localStorage.getItem("volume");
+    if (volume == null) {
+        volume = 50;
+    }
+    buySound.volume = volume / 100;
+    buySound.currentTime = 0; // aloittaa alusta jos painetaan nopeasti monta kertaa
+    buySound.play();
+}
+
 upgrades.forEach(function (upgrade) {
     const button = document.getElementById(upgrade.id);
 
     if (!button) return;
 
     button.addEventListener("click", async function () {
+        playBuySound();
+
         try {
             const res = await fetch(upgrade.endpoint);
             const data = await res.json();
