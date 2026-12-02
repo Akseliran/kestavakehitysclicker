@@ -1,27 +1,14 @@
 // ================= ELEMENTS =================
 const energyEl = document.getElementById("energy");
 const messageEl = document.getElementById("message");
-const chargeFill = document.getElementById("charge-fill");
 const epsEl = document.getElementById("eps-display");
 const mainButton = document.getElementById("main-button");
 
-// ================= CRANK SETTINGS (change these!) =================
-const MAX_SPIN_SPEED = 2.5;  // revolutions per second at a FULL charge
-const SPIN_SMOOTHING = 3;    // higher = reacts faster, lower = heavier flywheel feel
-const CLICK_KICK = 0.6;      // how far (in radians) each click jerks the handle
-const POLL_MS = 250;         // how often the game asks the server for updates
-
-// ================= CHARGE STATE =================
-let chargeLeft = 0;
-let chargeMax = 15;
-let lastSync = performance.now();
-
-function updateCharge(data) {
-    if (data.charge_left === undefined) return;
-    chargeLeft = data.charge_left;
-    chargeMax = data.charge_max;
-    lastSync = performance.now();
-}
+// ================= CRANK SETTINGS =================
+const CLICK_SPIN = 1.5;   // revolutions per second added by each click
+const MAX_SPIN = 4;       // top speed in revolutions per second
+const FRICTION = 2;       // higher = the crank stops sooner
+const POLL_MS = 250;      // how often the game asks the server for updates
 
 // ================= STATUS =================
 async function refreshStatus() {
@@ -31,10 +18,7 @@ async function refreshStatus() {
 
         const data = await res.json();
         energyEl.textContent = Number(data.energy).toFixed(1);
-        epsEl.textContent = data.charge_left > 0
-            ? data.eps + " energy/s"
-            : "Not charged - click to crank!";
-        updateCharge(data);
+        epsEl.textContent = data.eps + " energy/s";
     } catch (err) {
         console.error("Could not update energy:", err);
     }
@@ -63,12 +47,63 @@ const upgrades = [
     { id: "upgradeBtn6", endpoint: "/upgrade6" }
 ];
 
+// ================= SOUNDS =================
+// Web Audio API soittaa äänet heti ilman viivettä (new Audio() viivästelee)
+const audioContext = new AudioContext();
+
+// äänet ladataan muistiin valmiiksi kun sivu avautuu
+const buySound = { buffer: null };
+const crankSound = { buffer: null };
+
+async function loadSound(sound, file) {
+    try {
+        const res = await fetch(file);
+        const data = await res.arrayBuffer();
+        sound.buffer = await audioContext.decodeAudioData(data);
+    } catch (err) {
+        console.error("Could not load sound:", file, err);
+    }
+}
+
+loadSound(buySound, "sounds/buy.mp3");
+loadSound(crankSound, "sounds/crank.wav");
+
+function playSound(sound) {
+    if (sound.buffer == null) return; // ääni ei ole vielä latautunut
+
+    // selain pitää äänet pausella kunnes käyttäjä klikkaa sivua
+    if (audioContext.state == "suspended") {
+        audioContext.resume();
+    }
+
+    // äänenvoimakkuus tulee main menun asetuksista (0-100), oletus 50
+    let volume = localStorage.getItem("volume");
+    if (volume == null) {
+        volume = 50;
+    }
+    const gain = audioContext.createGain();
+    gain.gain.value = volume / 100;
+
+    // joka soitolle tehdään uusi source, joten äänet voi mennä päällekkäin
+    const source = audioContext.createBufferSource();
+    source.buffer = sound.buffer;
+    source.connect(gain);
+    gain.connect(audioContext.destination);
+    source.start();
+}
+
+function playBuySound() {
+    playSound(buySound);
+}
+
 upgrades.forEach(function (upgrade) {
     const button = document.getElementById(upgrade.id);
 
     if (!button) return;
 
     button.addEventListener("click", async function () {
+        playBuySound();
+
         try {
             const res = await fetch(upgrade.endpoint);
             const data = await res.json();
@@ -89,10 +124,10 @@ const crankCanvas = document.getElementById("crank");
 const ctx = crankCanvas.getContext("2d");
 ctx.imageSmoothingEnabled = false;
 
-const CX = 32, CY = 32;      // centre of the 64x64 sprite
-const ARM = 15;              // arm length in pixels
+const CX = 32, CY = 32;   // centre of the 64x64 sprite
+const ARM = 15;           // arm length in pixels
 let angle = 0;
-let spin = 0;                // current speed in revolutions per second
+let spin = 0;             // current speed in revolutions per second
 let lastFrame = performance.now();
 
 // Draw a square "pixel block" centred on x, y
@@ -110,34 +145,26 @@ function pixelLine(a, length, sizes, colors) {
     }
 }
 
-// Dark brown -> bright gold depending on charge (0 to 1)
-function glowColor(ratio) {
-    const from = [74, 42, 5], to = [255, 213, 74];
-    const c = from.map((v, i) => Math.round(v + (to[i] - v) * ratio));
-    return `rgb(${c[0]},${c[1]},${c[2]})`;
-}
-
-function drawHousing(ratio) {
+function drawHousing(c) {
     // Box with outline and bevel
-    ctx.fillStyle = "#1a0f05"; ctx.fillRect(6, 6, 52, 52);
-    ctx.fillStyle = "#613200"; ctx.fillRect(8, 8, 48, 48);
-    ctx.fillStyle = "#8a4b0a"; ctx.fillRect(8, 8, 48, 2); ctx.fillRect(8, 8, 2, 48);
-    ctx.fillStyle = "#3f2000"; ctx.fillRect(8, 54, 48, 2); ctx.fillRect(54, 8, 2, 48);
+    c.fillStyle = "#1a0f05"; c.fillRect(6, 6, 52, 52);
+    c.fillStyle = "#613200"; c.fillRect(8, 8, 48, 48);
+    c.fillStyle = "#8a4b0a"; c.fillRect(8, 8, 48, 2); c.fillRect(8, 8, 2, 48);
+    c.fillStyle = "#3f2000"; c.fillRect(8, 54, 48, 2); c.fillRect(54, 8, 2, 48);
 
     // Corner bolts
     for (const [bx, by] of [[11, 11], [51, 11], [11, 51], [51, 51]]) {
-        ctx.fillStyle = "#1a0f05"; ctx.fillRect(bx - 1, by - 1, 4, 4);
-        ctx.fillStyle = "#D6A84B"; ctx.fillRect(bx, by, 2, 2);
+        c.fillStyle = "#1a0f05"; c.fillRect(bx - 1, by - 1, 4, 4);
+        c.fillStyle = "#D6A84B"; c.fillRect(bx, by, 2, 2);
     }
 
-    // Round dial whose rim glows with the charge
-    const glow = glowColor(ratio);
+    // Round dial with a gold rim
     for (let y = 8; y < 56; y++) {
         for (let x = 8; x < 56; x++) {
             const d = Math.hypot(x + 0.5 - CX, y + 0.5 - CY);
             if (d <= 22) {
-                ctx.fillStyle = d > 20 ? glow : "#2a1500";
-                ctx.fillRect(x, y, 1, 1);
+                c.fillStyle = d > 20 ? "#D6A84B" : "#2a1500";
+                c.fillRect(x, y, 1, 1);
             }
         }
     }
@@ -164,40 +191,38 @@ function drawCrank() {
     px(CX, CY, 2, "#1a0f05");
 }
 
+// The housing never changes, so draw it once onto a hidden canvas
+const housing = document.createElement("canvas");
+housing.width = housing.height = 64;
+drawHousing(housing.getContext("2d"));
+
 function animateCrank(now) {
     const dt = Math.min((now - lastFrame) / 1000, 0.1);
     lastFrame = now;
 
-    // Charge estimate that keeps draining between server updates
-    const estCharge = Math.max(0, chargeLeft - (now - lastSync) / 1000);
-    const ratio = chargeMax ? Math.min(1, estCharge / chargeMax) : 0;
-
-    // Ease the speed toward the target so it winds up and slows down smoothly
-    const targetSpin = ratio * MAX_SPIN_SPEED;
-    spin += (targetSpin - spin) * Math.min(1, dt * SPIN_SMOOTHING);
-    if (targetSpin === 0 && spin < 0.01) spin = 0;
+    // Each click gives a burst of speed; friction slows the crank back down
+    spin = Math.max(0, spin - FRICTION * dt);
+    if (spin < 0.01) spin = 0;
     angle += spin * Math.PI * 2 * dt;
 
     ctx.clearRect(0, 0, 64, 64);
-    drawHousing(ratio);
+    ctx.drawImage(housing, 0, 0);
     drawCrank();
 
-    chargeFill.style.width = ratio * 100 + "%";
     requestAnimationFrame(animateCrank);
 }
 
 // ================= MAIN BUTTON (THE CRANK) =================
 mainButton.addEventListener("click", async function () {
-    angle += CLICK_KICK;   // little jerk of the handle
+    spin = Math.min(MAX_SPIN, spin + CLICK_SPIN);
+    playSound(crankSound);
 
     try {
         const res = await fetch("/click");
         if (!res.ok) throw new Error("Click request failed");
 
         const data = await res.json();
-
         energyEl.textContent = Number(data.energy).toFixed(1);
-        updateCharge(data);
     } catch (err) {
         messageEl.textContent = "Could not generate energy!";
         console.error(err);

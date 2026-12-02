@@ -1,4 +1,4 @@
-
+import time
 from flask import Flask, jsonify, send_from_directory
 
 app = Flask(__name__, static_folder=None)
@@ -6,36 +6,17 @@ app = Flask(__name__, static_folder=None)
 # Game variables
 energy = 0.0
 energy_per_click = 1.0
-energy_per_second = 0.0
-
-import time
-
-# ---- Crank settings
-CHARGE_MAX = 15            # Kuinka iso lataus
-CHARGE_PER_CLICK = 1.0     # Paljonko yksi klikkaus lataa
-BASE_EPS = 1.0             # Paljonko se antaa energiaa per/s
-CLICK_GIVES_ENERGY = False  # pelkkä klikkaaminenkin antaa myös energiaa jos TRUE
-# ----------------------------------------
-
-charge = 0.0               # seconds of charge currently in the bar
+energy_per_second = 0.0   # only grows from upgrades
 last_update = time.time()
 
 
 def update_energy():
-    """Drain the charge in real time and pay out energy for the time used."""
-    global energy, charge, last_update
+    """Pay out passive energy (from upgrades) for the time that has passed."""
+    global energy, last_update
     now = time.time()
-    elapsed = now - last_update
-
-    charged_seconds = min(elapsed, charge)   # can't earn more than the charge left
-    energy += charged_seconds * (BASE_EPS + energy_per_second)
-    charge -= charged_seconds
-
+    energy += (now - last_update) * energy_per_second
     last_update = now
 
-
-def charge_left():
-    return max(0.0, charged_until - time.time())
 
 # Upgrade information
 upgrades = {
@@ -64,6 +45,10 @@ def script():
 def images(filename):
     return send_from_directory("img", filename)
 
+@app.route("/sounds/<path:filename>")
+def sounds(filename):
+    return send_from_directory("sounds", filename)
+
 
 @app.route("/status")
 def status():
@@ -71,27 +56,19 @@ def status():
     return jsonify(
         energy=energy,
         energy_per_click=energy_per_click,
-        eps=BASE_EPS + energy_per_second,
-        charge_left=charge,
-        charge_max=CHARGE_MAX
+        eps=energy_per_second
     )
 
 
 @app.route("/click")
 def click():
-    global energy, charge
+    global energy
 
     update_energy()
-    charge = min(CHARGE_MAX, charge + CHARGE_PER_CLICK)
+    energy += energy_per_click   # instant, no charge
 
-    if CLICK_GIVES_ENERGY:
-        energy += energy_per_click
+    return jsonify(energy=energy)
 
-    return jsonify(
-        energy=energy,
-        charge_left=charge,
-        charge_max=CHARGE_MAX
-    )
 
 # Purchase upgrades
 def buy_upgrade(number):
@@ -142,6 +119,7 @@ def upgrade5():
 def upgrade6():
     return buy_upgrade(6)
 
-#run game
+
+# run game
 if __name__ == "__main__":
     app.run(debug=True)

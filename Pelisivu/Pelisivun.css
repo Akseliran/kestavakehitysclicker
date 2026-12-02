@@ -32,13 +32,13 @@ padding: 15px;
 margin: 5px;
 font-size:10px;
 flex-direction: column;
-background-color:aquamarine;
+background-color:#8EC056;
 border:2px groove black;
 width: 200px;
 }
 
 .paivitys:hover{
-    background-color: cadetblue;
+    background-color: #A1CE63;
 }
 .nappi{
     position: absolute;
@@ -57,7 +57,7 @@ width: 200px;
     background-color: goldenrod;
 
 }
-/*taustakuva pitää vielä korjata, päivitykset oksentaa vähä yli*/
+
 .tausta{
     position: fixed;
     z-index: -1;
@@ -69,15 +69,15 @@ width: 200px;
     object-fit: cover;
 }
 .energia_boxi{
-    background-color:aquamarine;
+    background-color:#8EC056;
     position: absolute;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     top: 2%;
-    left: 45%;
-    width: 120px;
+    left: 43%;
+    width:fit-content;
     height: 90px;
 }
 .energia{
