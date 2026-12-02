@@ -63,18 +63,49 @@ const upgrades = [
     { id: "upgradeBtn6", endpoint: "/upgrade6" }
 ];
 
-// ================= BUY SOUND =================
-const buySound = new Audio("sounds/buy.mp3");
+// ================= SOUNDS =================
+// Web Audio API soittaa äänet heti ilman viivettä (new Audio() viivästelee)
+const audioContext = new AudioContext();
 
-function playBuySound() {
+// äänet ladataan muistiin valmiiksi kun sivu avautuu
+const buySound = { buffer: null };
+const crankSound = { buffer: null };
+
+async function loadSound(sound, file) {
+    const res = await fetch(file);
+    const data = await res.arrayBuffer();
+    sound.buffer = await audioContext.decodeAudioData(data);
+}
+
+loadSound(buySound, "sounds/buy.mp3");
+loadSound(crankSound, "sounds/crank.wav");
+
+function playSound(sound) {
+    if (sound.buffer == null) return; // ääni ei ole vielä latautunut
+
+    // selain pitää äänet pausella kunnes käyttäjä klikkaa sivua
+    if (audioContext.state == "suspended") {
+        audioContext.resume();
+    }
+
     // äänenvoimakkuus tulee main menun asetuksista (0-100), oletus 50
     let volume = localStorage.getItem("volume");
     if (volume == null) {
         volume = 50;
     }
-    buySound.volume = volume / 100;
-    buySound.currentTime = 0; // aloittaa alusta jos painetaan nopeasti monta kertaa
-    buySound.play();
+    const gain = audioContext.createGain();
+    gain.gain.value = volume / 100;
+
+    // joka soitolle tehdään uusi source, joten äänet voi mennä päällekkäin
+    const source = audioContext.createBufferSource();
+    source.buffer = sound.buffer;
+    source.connect(gain);
+    gain.connect(audioContext.destination);
+    source.start();
+}
+
+function playBuySound() {
+    playSound(buySound);
 }
 
 upgrades.forEach(function (upgrade) {
@@ -205,6 +236,7 @@ function animateCrank(now) {
 // ================= MAIN BUTTON (THE CRANK) =================
 mainButton.addEventListener("click", async function () {
     angle += CLICK_KICK;   // little jerk of the handle
+    playSound(crankSound);
 
     try {
         const res = await fetch("/click");
