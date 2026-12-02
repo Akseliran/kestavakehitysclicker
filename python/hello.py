@@ -74,7 +74,7 @@ def click():
     tick()
     gain = game["click_power"] + game["eps"] * 0.1 * game["cursorUpgrades"]
     game["energy"] += gain
-    return jsonify(energy=game["energy"])
+    return jsonify(energy=game["energy"], gain = gain)
 
 @app.route('/upgrade')
 def buy_clickUpgrade():
@@ -152,7 +152,7 @@ def buy_clickUpgrade6():
 @app.route('/eps')
 def energy_per_second(): 
     tick()
-    return jsonify(energy=game["energy"])
+    return jsonify(energy=game["energy"], eps=game["eps"])
 
 @app.route("/status")
 def checkStatus():
