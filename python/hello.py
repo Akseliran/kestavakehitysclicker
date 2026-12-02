@@ -96,7 +96,7 @@ def buy_clickUpgrade2():
         game["energy"] -= price
         game["cursorOwned2"] += 1
         game["eps"]  += 1
-        return jsonify(f"You bought an upgrade! Now you have {game['cursorOwned']} of them!")
+        return jsonify(f"You bought an upgrade! Now you have {game['cursorOwned2']} of them!")
     else:
         return jsonify("You don't have enough energy to buy that!")
 
@@ -108,7 +108,7 @@ def buy_clickUpgrade3():
         game["energy"] -= price
         game["cursorOwned3"] += 1
         game["eps"]  += 10
-        return jsonify(f"You bought an upgrade! Now you have {game['cursorOwned']} of them!")
+        return jsonify(f"You bought an upgrade! Now you have {game['cursorOwned3']} of them!")
     else:
         return jsonify("You don't have enough energy to buy that!")
 
@@ -120,7 +120,7 @@ def buy_clickUpgrade4():
         game["energy"] -= price
         game["cursorOwned4"] += 1
         game["eps"]  += 100
-        return jsonify(f"You bought an upgrade! Now you have {game['cursorOwned']} of them!")
+        return jsonify(f"You bought an upgrade! Now you have {game['cursorOwned4']} of them!")
     else:
         return jsonify("You don't have enough energy to buy that!")
 
@@ -132,7 +132,7 @@ def buy_clickUpgrade5():
         game["energy"] -= price
         game["cursorOwned5"] += 1
         game["eps"]  += 1000
-        return jsonify(f"You bought an upgrade! Now you have {game['cursorOwned']} of them!")
+        return jsonify(f"You bought an upgrade! Now you have {game['cursorOwned5']} of them!")
     else:
         return jsonify("You don't have enough energy to buy that!")
 
@@ -144,7 +144,7 @@ def buy_clickUpgrade6():
         game["energy"] -= price
         game["cursorOwned6"] += 1
         game["eps"]  += 10000
-        return jsonify(f"You bought an upgrade! Now you have {game['cursorOwned']} of them!")
+        return jsonify(f"You bought an upgrade! Now you have {game['cursorOwned6']} of them!")
     else:
         return jsonify("You don't have enough energy to buy that!")
 
