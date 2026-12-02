@@ -1,3 +1,10 @@
+html {
+    font-family: 'Press Start 2P', monospace;
+    font-weight: 400;
+    font-style: normal;
+    min-height: 100%;
+}
+
 body {
     position: relative;
     min-height: 100vh;
@@ -103,6 +110,11 @@ body::before {
     border: 1px solid black;
     border-radius: 4px;
     cursor: pointer;
+
+    font-family: 'Press Start 2P', monospace;
+    font-weight: 400;
+    font-style: normal;
+    min-height: 100%;
 }
 
 .buy-btn:hover {
@@ -140,6 +152,10 @@ body::before {
     z-index: 11;
 
     transition: right 0.4s ease;
+
+    font-family: 'Press Start 2P', monospace;
+    font-weight: 400;
+    font-style: normal;
 }
 
 #shop-toggle:hover {

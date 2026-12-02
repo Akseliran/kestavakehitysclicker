@@ -1,6 +1,9 @@
     const energyEl = document.getElementById("energy");
     const messageEl = document.getElementById("message");
     const tabName = document.getElementById("title")
+    const energyPerSecond = document.getElementById("EPSShow")
+    let lastEnergy = null;
+    let clickGainSum = 0;
 
     async function refreshStatus() {
       const res = await fetch("/status");
@@ -64,19 +67,25 @@ loadBtn.addEventListener("drop", (e) => {
       const res = await fetch("/eps");
       const data = await res.json();
       energyEl.textContent = data.energy.toFixed(1);
-    }, 11);
+    }, 10);
 
-    setInterval(async()=>{
-      const res = await fetch("/eps");
-      const data = await res.json();
-      const energyTitle = data.energy.toFixed(1)
-      tabName.textContent = energyTitle + "W - Energy Clicker"
+  setInterval(async () => {
+    const res = await fetch("/eps");
+    const data = await res.json();
+
+    tabName.textContent = data.energy.toFixed(1) + "W - Energy Clicker";
+
+    const clickPerSecond = clickGainSum; 
+    clickGainSum = 0;                  
+    energyPerSecond.textContent = `You are producing ${(data.eps + clickPerSecond).toFixed(1)}W per second`
+    lastEnergy = data.energy;
     }, 1000);
 
     document.getElementById("clickBtn").addEventListener("click", async () => {
       const res = await fetch("/click");
       const data = await res.json();
       energyEl.textContent = data.energy.toFixed(1);
+      clickGainSum += data.gain;
     });
 
     document.getElementById("upgradeBtn").addEventListener("click", async () => {
