@@ -2,6 +2,7 @@
     const messageEl = document.getElementById("message");
     const tabName = document.getElementById("title")
     const energyPerSecond = document.getElementById("EPSShow")
+    const ascend = document.getElementById("ascendText")
     let lastEnergy = null;
     let clickGainSum = 0;
 
@@ -9,6 +10,12 @@
       const res = await fetch("/status");
       const data = await res.json();
       energyEl.textContent = data.energy.toFixed(1);
+    }
+    async function refreshAscend() {
+      const res = await fetch("/AscendCheck");
+      const data = await res.json();
+      const bonusPercent = (data.bonus - 1) * 100;
+      ascend.textContent = `Ascension ${data.ascension} (+${bonusPercent.toFixed(1)}% to all upgrades)`;
     }
 
     document.getElementById("save").addEventListener("click", async () => {
@@ -128,6 +135,13 @@ loadBtn.addEventListener("drop", (e) => {
       const res = await fetch("/clickUpgrade");
       const text = await res.json();
       messageEl.textContent = text;
+      refreshStatus();
+    });
+      document.getElementById("AscensionBtn").addEventListener("click", async () => {
+      if (!confirm("Ascend? This resets your energy and upgrades, but all upgrades become 10% stronger.")) return;
+      const res = await fetch("/ascend");
+      messageEl.textContent = await res.json();
+      refreshAscend();
       refreshStatus();
     });
 

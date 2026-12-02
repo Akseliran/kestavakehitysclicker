@@ -4,6 +4,7 @@ import time
 app = Flask(__name__)
 
 game = {
+    "ascension": 1,
     "energy": 0.0,
     "click_power": 1,
     "cursorUpgrades": 1,
@@ -17,6 +18,8 @@ game = {
     "last_update": time.monotonic()
 }
 
+def ascension_bonus():
+    return 1.1 ** (game["ascension"] - 1)
 def tick():
     now = time.monotonic()
     elapsed = now - game["last_update"]
@@ -25,6 +28,7 @@ def tick():
 
 def new_game():
     return {
+        "ascension": 1,
         "energy": 0.0,
         "click_power": 1,
         "cursorUpgrades": 1,
@@ -37,6 +41,13 @@ def new_game():
         "cursorOwned6": 1,
         "last_update": time.monotonic()
     }
+def do_ascend():
+    new_ascension = game["ascension"] + 1
+    game.clear()
+    game.update(new_game())
+    game["ascension"] = new_ascension
+        
+
 
 game = new_game()
 
@@ -83,7 +94,7 @@ def buy_clickUpgrade():
     if game["energy"] >= price:
         game["energy"] -= price
         game["cursorOwned"] += 1
-        game["eps"]  += 0.1
+        game["eps"]  += 0.1 * ascension_bonus()
         return jsonify(f"You bought an upgrade! Now you have {game['cursorOwned']} of them!")
     else:
         return jsonify("You don't have enough energy to buy that!")
@@ -95,7 +106,7 @@ def buy_clickUpgrade2():
     if game["energy"] >= price:
         game["energy"] -= price
         game["cursorOwned2"] += 1
-        game["eps"]  += 1
+        game["eps"]  += 1 * ascension_bonus()
         return jsonify(f"You bought an upgrade! Now you have {game['cursorOwned2']} of them!")
     else:
         return jsonify("You don't have enough energy to buy that!")
@@ -107,7 +118,7 @@ def buy_clickUpgrade3():
     if game["energy"] >= price:
         game["energy"] -= price
         game["cursorOwned3"] += 1
-        game["eps"]  += 10
+        game["eps"]  += 10 * ascension_bonus()
         return jsonify(f"You bought an upgrade! Now you have {game['cursorOwned3']} of them!")
     else:
         return jsonify("You don't have enough energy to buy that!")
@@ -119,7 +130,7 @@ def buy_clickUpgrade4():
     if game["energy"] >= price:
         game["energy"] -= price
         game["cursorOwned4"] += 1
-        game["eps"]  += 100
+        game["eps"]  += 100 * ascension_bonus()
         return jsonify(f"You bought an upgrade! Now you have {game['cursorOwned4']} of them!")
     else:
         return jsonify("You don't have enough energy to buy that!")
@@ -131,7 +142,7 @@ def buy_clickUpgrade5():
     if game["energy"] >= price:
         game["energy"] -= price
         game["cursorOwned5"] += 1
-        game["eps"]  += 1000
+        game["eps"]  += 1000 * ascension_bonus()
         return jsonify(f"You bought an upgrade! Now you have {game['cursorOwned5']} of them!")
     else:
         return jsonify("You don't have enough energy to buy that!")
@@ -143,7 +154,7 @@ def buy_clickUpgrade6():
     if game["energy"] >= price:
         game["energy"] -= price
         game["cursorOwned6"] += 1
-        game["eps"]  += 10000
+        game["eps"]  += 10000 * ascension_bonus()
         return jsonify(f"You bought an upgrade! Now you have {game['cursorOwned6']} of them!")
     else:
         return jsonify("You don't have enough energy to buy that!")
@@ -168,6 +179,18 @@ def energy_per_second():
 def checkStatus():
     tick()
     return jsonify(game)
+
+@app.route("/ascend")
+def ascend():
+    tick()
+    if game["energy"] < 1_000_000:
+        return jsonify("You need 1,000,000 energy to ascend!")
+    do_ascend()
+    return jsonify(f"You ascended! You are now at ascension {game['ascension']}.")
+
+@app.route("/AscendCheck")
+def ascend_check():
+    return jsonify(ascension=game["ascension"], bonus=ascension_bonus())
 
 if __name__ == '__main__':
     app.run(use_reloader=True, host='127.0.0.1', port=5000)
