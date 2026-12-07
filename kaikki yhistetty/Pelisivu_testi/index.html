@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <!-- hahahah ignoratkaa tää oon tosi laiska VVVVV-->
+    <style> 
+        .hidden { display: none; }
+
+        #settingsBTN {
+            width: 2rem;
+            height: 2rem;
+        }
+        #settings {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            display: flex;
+            width: 20rem;
+            align-items: center;
+            z-index: 20;
+        }
+        #settings-menu {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #222;
+            color: white;
+            padding: 10px;
+            height: 2rem;
+            border-radius: 6px;
+        }
+        #settings-menu .button {
+            width: 7rem;
+        }
+        #settings-menu.hidden {
+            display: none;
+        }
+        #ascendText {
+            position: absolute;
+            top: 150px;
+            left: 50%;
+            transform: translateX(-50%);
+            margin: 0;
+            font-size: 12px;
+            text-align: center;
+        }
+    </style>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="title">Energy Clicker</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <script src="settings.js" defer></script>
+</head>
+<body>
+
+<div class="energy-display">
+    Energy: <span id="energy">0.0</span>
+</div>
+
+<p id="message"></p>
+<p id="ascendText"></p>
+
+    <!-- Shop toggle nappi -->
+    <button id="shop-toggle">Kauppa ◀</button>
+
+    <!-- Upgrade shop -->
+    <section class="paivitykset" id="shop" style="overflow-y: auto;">
+
+        <h2>Päivitykset!</h2>
+
+        <div class="grid-container">
+
+            <div class="paivitys">
+                <span>Kampigeneraattori</span>
+                <span id="price1">10</span>
+                <button class="buy-btn" id="upgradeBtn">Buy</button>
+                <span class="buy-count" id="count1">0 ostettu</span>
+            </div>
+
+            <div class="paivitys">
+                <span>Aurinkopaneeli</span>
+                <span id="price2">100</span>
+                <button class="buy-btn" id="upgradeBtn2">Buy</button>
+                <span class="buy-count" id="count2">0 ostettu</span>
+            </div>
+
+            <div class="paivitys">
+                <span>Tuulivoimala</span>
+                <span id="price3">1000</span>
+                <button class="buy-btn" id="upgradeBtn3">Buy</button>
+                <span class="buy-count" id="count3">0 ostettu</span>
+            </div>
+
+            <div class="paivitys">
+                <span>Maalämpövoimala</span>
+                <span id="price4">10000</span>
+                <button class="buy-btn" id="upgradeBtn4">Buy</button>
+                <span class="buy-count" id="count4">0 ostettu</span>
+            </div>
+
+            <div class="paivitys">
+                <span>Vesivoimala</span>
+                <span id="price5">100000</span>
+                <button class="buy-btn" id="upgradeBtn5">Buy</button>
+                <span class="buy-count" id="count5">0 ostettu</span>
+            </div>
+
+            <div class="paivitys">
+                <span>Ydinvoimala</span>
+                <span id="price6">1000000</span>
+                <button class="buy-btn" id="upgradeBtn6">Buy</button>
+                <span class="buy-count" id="count6">0 ostettu</span>
+            </div>
+
+            <div class="paivitys">
+                <span>Energiatehostus</span>
+                <span>10000</span>
+                <button class="buy-btn" id="clickupgradeBtn">Buy</button>
+                <span class="buy-count" id="clickMultCount">x1.00</span>
+            </div>
+
+            <div class="paivitys">
+                <span>Ascend</span>
+                <span>1 000 000</span>
+                <button class="buy-btn" id="AscensionBtn">Buy</button>
+                <span class="buy-count" id="ascendCount">Taso 1</span>
+            </div>
+
+        </div>
+
+    </section>
+
+<div id="settings">
+  <button id="settingsBTN">⚙</button>
+  <div id="settings-menu" class="hidden">
+    <button id="save" class="button">save game</button>
+    <button id="load" class="button">load game</button>
+    <button id="reset" class="button">reset game</button>
+    <input type="range" min="0" max="100" value="50" class="slider" id="myRange"> Volume
+  </div>
+</div>
+
+    <!-- Main button -->
+    <p id="EPSShow" class="eps-display">0 energy/s</p>
+
+    <button class="Nappi crank-btn" id="main-button" aria-label="Crank">
+        <canvas id="crank" width="64" height="64"></canvas>
+    </button>
+
+</body>
+</html>
