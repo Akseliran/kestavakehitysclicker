@@ -57,9 +57,9 @@ body::before {
     transform: translate(-50%, -50%);
     width: 256px;
     height: 256px;
-    padding: 0;
+    padding: 1rem;
     background: none;
-    border: none;
+    border: 1rem;
     cursor: pointer;
 }
 
@@ -124,6 +124,7 @@ body::before {
 
 .paivitys {
     display: grid;
+    position:relative;
     grid-template-columns: 1fr auto;
     align-items: center;
     gap: 8px;
@@ -147,6 +148,24 @@ body::before {
     background-color: goldenrod;
 
 }
+.tuotetiedot {
+    visibility: hidden;
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    margin-bottom: 6px;
+    padding: 8px;
+    opacity: 0;
+
+    background-color: #bcef73;
+    font-size: 0.7rem;
+    color:black;
+    z-index: 5;
+    border: 2px dashed black;
+    pointer-events: none;
+}
+
+
 .paivitys:hover .tuotetiedot{
     visibility:visible;
     opacity: 1;
@@ -184,3 +203,9 @@ body::before {
 #shop-toggle.open {
     right: 400px;
 }
+
+#ascendText{
+    padding: 1rem;
+    color: black;
+}
+

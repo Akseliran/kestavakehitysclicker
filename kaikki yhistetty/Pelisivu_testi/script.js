@@ -30,6 +30,8 @@ async function refreshStatus() {
     for (let i = 1; i <= 6; i++) {
         const countEl = document.getElementById(`count${i}`);
         const priceEl = document.getElementById(`price${i}`);
+        const gainEl = document.getElementById(`gain${i}`);
+        if (gainEl && data.gains) gainEl.textContent = Number(data.gains[`upgrade${i}`].toFixed(2));
         if (countEl) countEl.textContent = `${data[ownedKeys[i - 1]]} ostettu`;
         if (priceEl && data.prices) priceEl.textContent = data.prices[`upgrade${i}`];
     }

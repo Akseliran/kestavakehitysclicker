@@ -127,7 +127,7 @@ def buy_clickUpgrade3():
 @app.route('/upgrade4')
 def buy_clickUpgrade4():
     tick()
-    price = 10000 * 1.15**game["cursorOwned4"]
+    price = 10_000 * 1.15**game["cursorOwned4"]
     if game["energy"] >= price:
         game["energy"] -= price
         game["cursorOwned4"] += 1
@@ -138,7 +138,7 @@ def buy_clickUpgrade4():
 @app.route('/upgrade5')
 def buy_clickUpgrade5():
     tick()
-    price = 100000 * 1.15**game["cursorOwned5"]
+    price = 100_000 * 1.15**game["cursorOwned5"]
     if game["energy"] >= price:
         game["energy"] -= price
         game["cursorOwned5"] += 1
@@ -149,7 +149,7 @@ def buy_clickUpgrade5():
 @app.route('/upgrade6')
 def buy_clickUpgrade6():
     tick()
-    price = 1000000 * 1.15**game["cursorOwned6"]
+    price = 1_000_000 * 1.15**game["cursorOwned6"]
     if game["energy"] >= price:
         game["energy"] -= price
         game["cursorOwned6"] += 1
@@ -184,7 +184,16 @@ def checkStatus():
         "upgrade5": round(100000 * 1.15**game["cursorOwned5"], 1),
         "upgrade6": round(1000000 * 1.15**game["cursorOwned6"], 1),
     }
+    status["gains"] = {
+        "upgrade1": 0.1 * ascension_bonus(),
+        "upgrade2": 1 * ascension_bonus(),
+        "upgrade3": 10 * ascension_bonus(),
+        "upgrade4": 100 * ascension_bonus(),
+        "upgrade5": 1000 * ascension_bonus(),
+        "upgrade6": 10000 * ascension_bonus(),
+    }
     return jsonify(status)
+
 
 @app.route("/ascend")
 def ascend():
