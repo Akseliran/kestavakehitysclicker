@@ -219,90 +219,31 @@ document.getElementById("AscensionBtn").addEventListener("click", async () => {
     refreshStatus();
 });
 
-// ================= PIXEL HAND CRANK =================
-const crankCanvas = document.getElementById("crank");
-const ctx = crankCanvas.getContext("2d");
-ctx.imageSmoothingEnabled = false;
-
-const CX = 32, CY = 32;   // centre of the 64x64 sprite
-const ARM = 15;           // arm length in pixels
-let angle = 0;
+// ================= HAND CRANK =================
+const armImg = document.getElementById("crank-arm");
+let angle = 0;            // current rotation in degrees
 let spin = 0;             // current speed in revolutions per second
 let lastFrame = performance.now();
 
-function px(x, y, size, color) {
-    ctx.fillStyle = color;
-    ctx.fillRect(Math.round(x - size / 2), Math.round(y - size / 2), size, size);
-}
-
-function pixelLine(a, length, sizes, colors) {
-    for (let layer = 0; layer < sizes.length; layer++) {
-        for (let d = 0; d <= length; d += 0.5) {
-            px(CX + Math.cos(a) * d, CY + Math.sin(a) * d, sizes[layer], colors[layer]);
-        }
-    }
-}
-
-function drawHousing(c) {
-    c.fillStyle = "#1a0f05"; c.fillRect(6, 6, 52, 52);
-    c.fillStyle = "#613200"; c.fillRect(8, 8, 48, 48);
-    c.fillStyle = "#8a4b0a"; c.fillRect(8, 8, 48, 2); c.fillRect(8, 8, 2, 48);
-    c.fillStyle = "#3f2000"; c.fillRect(8, 54, 48, 2); c.fillRect(54, 8, 2, 48);
-
-    for (const [bx, by] of [[11, 11], [51, 11], [11, 51], [51, 51]]) {
-        c.fillStyle = "#1a0f05"; c.fillRect(bx - 1, by - 1, 4, 4);
-        c.fillStyle = "#D6A84B"; c.fillRect(bx, by, 2, 2);
-    }
-
-    for (let y = 8; y < 56; y++) {
-        for (let x = 8; x < 56; x++) {
-            const d = Math.hypot(x + 0.5 - CX, y + 0.5 - CY);
-            if (d <= 22) {
-                c.fillStyle = d > 20 ? "#D6A84B" : "#2a1500";
-                c.fillRect(x, y, 1, 1);
-            }
-        }
-    }
-}
-
-function drawCrank() {
-    pixelLine(angle + Math.PI, 7, [7, 5], ["#1a0f05", "#8d8672"]);
-    pixelLine(angle, ARM, [6, 4, 2], ["#1a0f05", "#B8B2A0", "#F1E6C8"]);
-
-    const kx = CX + Math.cos(angle) * ARM;
-    const ky = CY + Math.sin(angle) * ARM;
-    px(kx, ky, 9, "#1a0f05");
-    px(kx, ky, 7, "#D6A84B");
-    px(kx - 1, ky - 1, 3, "#F1E6C8");
-
-    px(CX, CY, 11, "#1a0f05");
-    px(CX, CY, 9, "#B8B2A0");
-    px(CX, CY, 5, "#D6A84B");
-    px(CX, CY, 2, "#1a0f05");
-}
-
-const housing = document.createElement("canvas");
-housing.width = housing.height = 64;
-drawHousing(housing.getContext("2d"));
-
 function animateCrank(now) {
-    const dt = Math.min((now - lastFrame) / 1000, 0.1);
+    const dt = Math.min((now - lastFrame) / 1000, 0.1);  // seconds since last frame
     lastFrame = now;
 
-    spin = Math.max(0, spin - FRICTION * dt);
-    if (spin < 0.01) spin = 0;
-    angle += spin * Math.PI * 2 * dt;
+    spin = Math.max(0, spin - FRICTION * dt);   // friction slows it down
+    if (spin < 0.01) spin = 0;                  // stop when very slow
+    angle += spin * 360 * dt;                   // turn the arm
 
-    ctx.clearRect(0, 0, 64, 64);
-    ctx.drawImage(housing, 0, 0);
-    drawCrank();
-
+    armImg.style.transform = `rotate(${angle}deg)`;
     requestAnimationFrame(animateCrank);
+}
+
+function kickCrank() {
+    spin = Math.min(MAX_SPIN, spin + CLICK_SPIN);
 }
 
 // ================= MAIN BUTTON (THE CRANK) =================
 mainButton.addEventListener("click", async function () {
-    spin = Math.min(MAX_SPIN, spin + CLICK_SPIN);
+    kickCrank();                 // <-- was: spin = Math.min(MAX_SPIN, spin + CLICK_SPIN);
     playSound(crankSound);
 
     try {
