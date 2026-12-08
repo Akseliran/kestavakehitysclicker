@@ -184,7 +184,16 @@ def checkStatus():
         "upgrade5": round(100000 * 1.15**game["cursorOwned5"], 1),
         "upgrade6": round(1000000 * 1.15**game["cursorOwned6"], 1),
     }
+    status["gains"] = {
+        "upgrade1": 0.1 * ascension_bonus(),
+        "upgrade2": 1 * ascension_bonus(),
+        "upgrade3": 10 * ascension_bonus(),
+        "upgrade4": 100 * ascension_bonus(),
+        "upgrade5": 1000 * ascension_bonus(),
+        "upgrade6": 10000 * ascension_bonus(),
+    }
     return jsonify(status)
+
 
 @app.route("/ascend")
 def ascend():
