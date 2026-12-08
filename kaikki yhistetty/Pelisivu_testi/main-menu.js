@@ -10,14 +10,14 @@ const tiedosto = document.getElementById("load-file");
 const aaniSlider = document.getElementById("volume");
 const aaniTeksti = document.getElementById("volume-value");
 
-// Aloita uusi peli
+// Aloita uusi peli nappi
 aloitaNappi.addEventListener("click", async function () {
     localStorage.removeItem("saveData");
     await fetch("/reset", { method: "POST" });
     window.location.href = "/game";
 });
 
-// Jatka peliä
+// Jatka peliä nappi
 jatkaNappi.addEventListener("click", function () {
     tiedosto.click();
 });
@@ -44,7 +44,7 @@ tiedosto.addEventListener("change", function () {
     lukija.readAsText(valittu);
 });
 
-// Asetukset
+// Asetukset nappi
 asetuksetNappi.addEventListener("click", function () {
     paavalikko.classList.add("hidden");
     asetukset.classList.remove("hidden");
@@ -55,7 +55,7 @@ takaisinNappi.addEventListener("click", function () {
     paavalikko.classList.remove("hidden");
 });
 
-// Äänenvoimakkuus (jaetaan localStoragessa pelisivun kanssa)
+// Äänenvoimakkuus slideri (jaetaan localStoragessa pelisivun kanssa)
 if (localStorage.getItem("volume") != null) {
     aaniSlider.value = localStorage.getItem("volume");
 }
