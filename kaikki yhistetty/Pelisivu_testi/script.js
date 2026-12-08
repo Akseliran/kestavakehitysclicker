@@ -7,10 +7,10 @@ const mainButton = document.getElementById("main-button");
 
 let clickGainSum = 0;
 
-// ================= CRANK SETTINGS =================
-const CLICK_SPIN = 1.5;   // revolutions per second added by each click
-const MAX_SPIN = 4;       // top speed in revolutions per second
-const FRICTION = 2;       // higher = the crank stops sooner
+//MAIN NAPPI nopeuden säätö
+const CLICK_SPIN = 1.5;   // rp/s lisäys per klikkaus
+const MAX_SPIN = 4;       // top speed
+const FRICTION = 2;       // kitka
 
 async function refreshStatus() {
     const res = await fetch("/status");
@@ -123,7 +123,7 @@ setInterval(async () => {
     energyPerSecond.textContent = `You are producing ${(data.eps + clickPerSecond).toFixed(1)}W per second`;
 }, 1000);
 
-// ================= SHOP =================
+// SHOP & toggle
 const shop = document.getElementById("shop");
 const shopToggle = document.getElementById("shop-toggle");
 
@@ -136,7 +136,7 @@ shopToggle.addEventListener("click", function () {
         : "Kauppa ◀";
 });
 
-// ================= SOUNDS & VOLUME =================
+// Äänet
 const audioContext = new AudioContext();
 const buySound = { buffer: null };
 const crankSound = { buffer: null };
@@ -219,19 +219,19 @@ document.getElementById("AscensionBtn").addEventListener("click", async () => {
     refreshStatus();
 });
 
-// ================= HAND CRANK =================
+//MAIN NAPPI
 const armImg = document.getElementById("crank-arm");
-let angle = 0;            // current rotation in degrees
-let spin = 0;             // current speed in revolutions per second
+let angle = 0;            // current rotation
+let spin = 0;             // current rp/s
 let lastFrame = performance.now();
 
 function animateCrank(now) {
     const dt = Math.min((now - lastFrame) / 1000, 0.1);  // seconds since last frame
     lastFrame = now;
 
-    spin = Math.max(0, spin - FRICTION * dt);   // friction slows it down
-    if (spin < 0.01) spin = 0;                  // stop when very slow
-    angle += spin * 360 * dt;                   // turn the arm
+    spin = Math.max(0, spin - FRICTION * dt);   // hidastus kun ei klikkaa
+    if (spin < 0.01) spin = 0;                  // pysäytä kun nopeus liian pieni
+    angle += spin * 360 * dt;                   // pyöritä veiviä
 
     armImg.style.transform = `rotate(${angle}deg)`;
     requestAnimationFrame(animateCrank);
@@ -241,9 +241,9 @@ function kickCrank() {
     spin = Math.min(MAX_SPIN, spin + CLICK_SPIN);
 }
 
-// ================= MAIN BUTTON (THE CRANK) =================
+//MAIN NAPPI CLICK
 mainButton.addEventListener("click", async function () {
-    kickCrank();                 // <-- was: spin = Math.min(MAX_SPIN, spin + CLICK_SPIN);
+    kickCrank();                
     playSound(crankSound);
 
     try {
