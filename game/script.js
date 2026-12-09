@@ -114,7 +114,7 @@ setInterval(async () => {
     const data = await res.json();
     energyEl.textContent = data.energy.toFixed(1);
     tabName.textContent = `${data.energy.toFixed(1)}W - Energy Clicker`;
-}, 10);
+}, 50);
 
 setInterval(async () => {
     const res = await fetch("/eps");
