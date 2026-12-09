@@ -208,4 +208,4 @@ def ascend_check():
     return jsonify(ascension=game["ascension"], bonus=ascension_bonus())
 
 if __name__ == '__main__':
-    app.run(use_reloader=True, host='127.0.0.1', port=5000)
+    app.run(use_reloader=True, host='0.0.0.0', port=5000)
