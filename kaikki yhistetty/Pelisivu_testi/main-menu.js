@@ -1,3 +1,4 @@
+// Haetaan napit ja muut elementit
 const aloitaNappi = document.getElementById("start-btn");
 const jatkaNappi = document.getElementById("load-btn");
 const asetuksetNappi = document.getElementById("options");
