@@ -1,2 +1,19 @@
+## Ryhmän jäsenet: 
+Heikki, Eeli, Tobias, Akseli
+
 Peli on clicker peli, kuten esimerkiksi cookie clicker.
 Pelissä tuotetaan puhdasta energiaa painamalla nappia, ja rakentamalla puhtaan energian tuottavia asioita.
+
+## Ominaisuuksia
+Pääominaisuuksia on klikki nappina toimiva veivi, joka pyörii klikatessa. Se tuottaa energiaa, jolla voi ostaa eri päivityksiä, jotka 
+tuottavat energiaa passiivisesti.
+
+## Työnjako:
+
+Eeli: Main menun HTML, CSS ja JavaScript       Ääniefektit ja niiden yhdistäminen peliin
+
+Tobias: 
+
+Heikki: 
+
+Akseli: 
